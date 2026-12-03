@@ -73,3 +73,62 @@ export interface Tournament {
 }
 
 export type TournamentInput = Omit<Tournament, 'id' | 'created_at'>;
+
+export type TrainingSessionStatus = 'open' | 'live' | 'finished' | 'cancelled';
+
+/** Registro da tabela public.training_sessions */
+export interface TrainingSession {
+  id: string;
+  game: string;
+  status: TrainingSessionStatus;
+  started_by: string;
+  participants: string[];
+  discord_channel_id: string | null;
+  discord_message_id: string | null;
+  matches_recorded: number;
+  notes: string | null;
+  created_at: string;
+  started_at: string | null;
+  ended_at: string | null;
+}
+
+/** Retorno da View public.vw_member_training_frequency */
+export interface MemberTrainingFrequency {
+  discord_id: string;
+  full_name: string | null;
+  display_nick: string;
+  avatar_url: string | null;
+  division: DivisionType | null;
+  is_active: boolean;
+  total_sessions: number;
+  sessions_started: number;
+  sessions_by_game: Record<string, number>;
+  last_training_at: string | null;
+}
+
+/** Retorno da View public.vw_player_performance_overview */
+export interface PlayerPerformanceOverview {
+  discord_id: string;
+  full_name: string | null;
+  display_nick: string;
+  riot_id: string | null;
+  steam_id: string | null;
+  avatar_url: string | null;
+  division: DivisionType | null;
+  is_active: boolean;
+  is_pending: boolean;
+  total_matches: number;
+  games_played: string[];
+  overall_win_rate: number;
+  last_match_at: string | null;
+}
+
+/** Registro bruto da tabela public.matches para a aba Desempenho */
+export interface MatchRecord {
+  id: string;
+  game: string;
+  status: string | null;
+  stats: Record<string, unknown>;
+  created_at: string;
+  player_id: string | null;
+}
